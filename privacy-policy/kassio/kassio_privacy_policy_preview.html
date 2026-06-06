@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — Kassio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #111111;
+    --surface: #1a1a1a;
+    --border: #2a2a2a;
+    --primary: #E8855A;
+    --text: #e8e0d8;
+    --text-sub: #888;
+    --text-muted: #555;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(32px, 6vw, 52px);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .tagline {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--text-sub);
+    margin-bottom: 48px;
+  }
+  .meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .highlight-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--primary);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 40px;
+  }
+  .highlight-card p {
+    font-size: 16px;
+    color: var(--text);
+    line-height: 1.7;
+  }
+  .highlight-card strong {
+    color: var(--primary);
+    font-weight: 500;
+    display: block;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--text);
+    margin-bottom: 12px;
+    margin-top: 40px;
+  }
+  p {
+    font-size: 15px;
+    color: var(--text-sub);
+    margin-bottom: 16px;
+  }
+  .data-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .data-row:last-child { border-bottom: none; }
+  .data-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .data-content {}
+  .data-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .data-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.6;
+  }
+  .footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+  .footer-app {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .footer-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="badge">Kassio App</div>
+  <h1>Privacy Policy</h1>
+  <p class="tagline">"Your money. Your privacy. Your rules."</p>
+  <p class="meta">Last updated: June 2025 · Effective immediately upon use of the app</p>
+
+  <div class="highlight-card">
+    <strong>The short version</strong>
+    <p>Kassio does not collect, store, or transmit your financial data to any server. We don't have your data. We never did. Everything stays on your device and your own Google Drive.</p>
+  </div>
+
+  <h2>What data does Kassio access?</h2>
+  <div class="data-row">
+    <div class="data-icon">📱</div>
+    <div class="data-content">
+      <div class="data-label">Transaction data</div>
+      <p class="data-desc">All transactions you record are stored locally on your device using a local database. This data never leaves your device unless you choose to back it up to your own Google Drive.</p>
+    </div>
+  </div>
+  <div class="data-row">
+    <div class="data-icon">☁️</div>
+    <div class="data-content">
+      <div class="data-label">Google Drive (optional)</div>
+      <p class="data-desc">If you connect your Google account, Kassio uses the <code>drive.file</code> scope — the most restricted scope available. This means Kassio can only access files that Kassio itself created. We cannot access any other files in your Drive. Your backup files are stored in your own Drive account, not ours.</p>
+    </div>
+  </div>
+  <div class="data-row">
+    <div class="data-icon">🔥</div>
+    <div class="data-content">
+      <div class="data-label">Firebase Crashlytics</div>
+      <p class="data-desc">We use Firebase Crashlytics solely for crash reporting. This helps us fix bugs. Crashlytics collects device model, OS version, and stack traces when the app crashes. It does not collect any of your financial data, transaction amounts, categories, or notes.</p>
+    </div>
+  </div>
+
+  <h2>What data does Kassio NOT collect?</h2>
+  <p>Kassio does not collect, transmit, or have access to:</p>
+  <div class="data-row">
+    <div class="data-icon">🚫</div>
+    <div class="data-content">
+      <div class="data-label">Your financial transactions</div>
+      <p class="data-desc">Amount, category, notes, dates — none of this is ever sent to any server we operate.</p>
+    </div>
+  </div>
+  <div class="data-row">
+    <div class="data-icon">🚫</div>
+    <div class="data-content">
+      <div class="data-label">Personal identity</div>
+      <p class="data-desc">We do not collect your name, email, phone number, or any personally identifiable information beyond what Google provides for authentication.</p>
+    </div>
+  </div>
+  <div class="data-row">
+    <div class="data-icon">🚫</div>
+    <div class="data-content">
+      <div class="data-label">Advertising data</div>
+      <p class="data-desc">Kassio contains no advertisements and does not share data with any advertising networks.</p>
+    </div>
+  </div>
+
+  <h2>Third-party services</h2>
+  <p>Kassio uses the following third-party services:</p>
+  <div class="data-row">
+    <div class="data-icon">🔐</div>
+    <div class="data-content">
+      <div class="data-label">Google Sign-In & Google Drive API</div>
+      <p class="data-desc">Used for optional cloud backup. Governed by <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a>. Kassio requests only the <code>drive.file</code> scope.</p>
+    </div>
+  </div>
+  <div class="data-row">
+    <div class="data-icon">📊</div>
+    <div class="data-content">
+      <div class="data-label">Firebase Crashlytics (Google)</div>
+      <p class="data-desc">Used for crash reporting only. No financial data is included. Governed by <a href="https://firebase.google.com/support/privacy" target="_blank">Firebase's Privacy Policy</a>.</p>
+    </div>
+  </div>
+
+  <h2>Data deletion</h2>
+  <p>You can delete all your data at any time by logging out of Kassio (which clears all local data) and manually deleting the "Kassio Backup" folder from your Google Drive. Kassio has no server-side data to delete.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If we make changes to this privacy policy, we will update the "Last updated" date above. Continued use of Kassio after changes constitutes acceptance of the updated policy.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this privacy policy? Reach out via <a href="https://github.com/veeery" target="_blank">github.com/veeery</a>.</p>
+
+  <div class="footer">
+    <div class="footer-app">Kassio</div>
+    <p class="footer-sub">© 2025 Kassio · Built with ❤️ by veeery · <a href="https://veeery.github.io" target="_blank">veeery.github.io</a></p>
+  </div>
+</div>
+</body>
+</html>
