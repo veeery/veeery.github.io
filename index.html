@@ -3,887 +3,350 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VERY - Personal Portfolio</title>
+  <title>Very — Flutter Engineer</title>
+  <meta name="description"
+    content="Very — Flutter engineer building modular, production-grade mobile apps for fintech and IoT." />
 
-  <!--
-    - favicon
-  -->
   <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon" />
 
-  <!--
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css" />
+  <!-- Set theme before first paint to avoid a flash of the wrong theme -->
+  <script>
+    (function () {
+      var theme = localStorage.getItem("theme");
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
 
-  <!--
-    - google font link
-  -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="./assets/css/main.css" />
 </head>
 
 <body>
-  <!--
-    - #MAIN
-  -->
+
+  <!-- Desktop top nav: auto-hides on scroll down, reappears on scroll up -->
+  <header class="top-nav" id="top-nav">
+    <div class="container top-nav__inner">
+      <a href="#home" class="top-nav__logo">Very</a>
+      <nav class="top-nav__links" aria-label="Primary">
+        <a href="#projects" data-nav-link="projects">Projects</a>
+        <a href="#experience" data-nav-link="experience">Experience</a>
+        <a href="#contact" data-nav-link="contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
+        <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
+        <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
+      </button>
+    </div>
+  </header>
 
   <main>
-    <!--
-      - #SIDEBAR
-    -->
-
-    <aside class="sidebar" data-sidebar>
-      <div class="sidebar-info">
-        <figure class="avatar-box">
-          <img src="./assets/images/my-avatar.png" alt="Very" width="80" />
-        </figure>
-
-        <div class="info-content">
-          <h1 class="name" title="Very">Very</h1>
-
-          <p class="title">Mobile App Developer</p>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container">
+        <p class="eyebrow">Flutter engineer</p>
+        <h1 class="hero__name">Very</h1>
+        <p class="tagline hero__tagline">Building modular, production-grade mobile apps.</p>
+        <div class="hero__ctas">
+          <!-- CV file not in the repo yet — drop the final PDF at assets/very-cv.pdf -->
+          <a class="btn btn--primary" href="./assets/very-cv.pdf" download>
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="m7 11 5 5 5-5" />
+              <path d="M4 20h16" />
+            </svg>
+            Download CV
+          </a>
+          <a class="btn" href="mailto:very.very.23.5.1999@gmail.com">
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            Email
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/ve-ry-744879234/" target="_blank" rel="noopener">
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.78 2.65 4.78 6.1V24h-4v-8.5c0-2.03-.04-4.64-2.83-4.64-2.83 0-3.27 2.2-3.27 4.5V24H8V8z" />
+            </svg>
+            LinkedIn
+          </a>
+          <a class="btn" href="https://github.com/veeery" target="_blank" rel="noopener">
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.05.78 2.13v3.16c0 .3.2.67.8.55A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+            </svg>
+            GitHub
+          </a>
         </div>
-
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
       </div>
+    </section>
 
-      <div class="sidebar-info_more">
-        <div class="separator"></div>
+    <!-- Featured projects -->
+    <section class="projects" id="projects">
+      <div class="container">
+        <h2 class="section-title">Featured projects</h2>
 
-        <ul class="contacts-list">
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
+        <article class="project-card">
+          <div class="project-card__visual">
+            <div class="phone-frame">
+              <div class="phone-frame__screen">
+                <!-- Replace this placeholder with a real screenshot:
+                     <img src="./assets/images/maia-screenshot.png" alt="MAIA strategy configuration screen" /> -->
+                <span class="phone-frame__placeholder">MAIA<br /><small>Screenshot coming soon</small></span>
+              </div>
             </div>
+          </div>
+          <div class="project-card__body">
+            <p class="eyebrow">Fintech / Mirae Asset Sekuritas Indonesia</p>
+            <h3 class="project-card__name">MAIA</h3>
+            <p class="tagline project-card__tagline">Mirae Asset Intelligence Assistant</p>
+            <dl class="project-card__details">
+              <dt>Context</dt>
+              <dd>Retail traders needed a way to configure automated trading strategies without manual rule-writing,
+                within Mirae Asset&rsquo;s flagship trading app (m-stock).</dd>
+              <dt>Role</dt>
+              <dd>Architected and built MAIA as a standalone modular Flutter package &mdash; a 5-step configuration
+                flow (allocation, trading parameters, entry/exit conditions, backtesting) with both preset templates
+                and advanced custom modes.</dd>
+              <dt>Outcome</dt>
+              <dd>Shipped as a production feature inside m-stock, a securities trading app with 100K+ downloads, in an
+                OJK-regulated environment.</dd>
+            </dl>
+            <ul class="tech-pills">
+              <li>Flutter</li>
+              <li>BLoC / Cubit</li>
+              <li>Clean Architecture</li>
+            </ul>
+            <!-- Uncomment once the unlisted YouTube demo is recorded:
+            <a class="project-card__link" href="PASTE_UNLISTED_YOUTUBE_LINK" target="_blank" rel="noopener">Watch demo &nearr;</a> -->
+          </div>
+        </article>
 
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-
-              <a href="mailto:very.very.23.5.1999@gmail.com" class="contact-link">very.very.23.5.1999@gmail.com</a>
+        <article class="project-card">
+          <div class="project-card__visual">
+            <div class="phone-frame">
+              <div class="phone-frame__screen">
+                <span class="phone-frame__placeholder">B-Living<br /><small>Screenshot coming soon</small></span>
+              </div>
             </div>
-          </li>
+          </div>
+          <div class="project-card__body">
+            <p class="eyebrow">IoT / PT Grha Indonesia</p>
+            <h3 class="project-card__name">B-Living</h3>
+            <p class="tagline project-card__tagline">Smart home IoT application</p>
+            <dl class="project-card__details">
+              <dt>Context</dt>
+              <dd>No existing mobile solution to control and schedule multiple smart home device types from one app.
+              </dd>
+              <dt>Role</dt>
+              <dd>Sole mobile developer &mdash; owned the app end-to-end from architecture to deployment, controlling 4
+                device categories (AC, CCTV, lighting with dimmer controls, smart door locks), including scheduling,
+                device grouping, and remote access.</dd>
+              <dt>Outcome</dt>
+              <dd>Delivered a full production IoT control app as the only mobile engineer on the project.</dd>
+            </dl>
+            <ul class="tech-pills">
+              <li>Flutter</li>
+              <li>BLoC / Cubit</li>
+            </ul>
+            <!-- Uncomment once the unlisted YouTube demo is recorded:
+            <a class="project-card__link" href="PASTE_UNLISTED_YOUTUBE_LINK" target="_blank" rel="noopener">Watch demo &nearr;</a> -->
+          </div>
+        </article>
 
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
+        <article class="project-card">
+          <div class="project-card__visual">
+            <div class="phone-frame">
+              <div class="phone-frame__screen">
+                <span class="phone-frame__placeholder">SIPERKASA<br /><small>Screenshot coming soon</small></span>
+              </div>
             </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Phone</p>
-
-              <a href="tel:+6289693399496" class="contact-link">+62 (896) 9339-9496</a>
-            </div>
-          </li>
-
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="calendar-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Birthday</p>
-
-              <time datetime="1999-05-23">Mei 23, 1999</time>
-            </div>
-          </li>
-
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-
-              <address>Pontianak, West Borneo, Indonesia</address>
-            </div>
-          </li>
-        </ul>
-
-        <div class="separator"></div>
-
-        <ul class="social-list">
-          <li class="social-item">
-            <a href="https://github.com/veeery" class="social-link">
-              <ion-icon name="logo-github"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://www.linkedin.com/in/ve-ry-744879234/" class="social-link">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://wa.me/+6289693399496" class="social-link">
-              <ion-icon name="logo-whatsapp"></ion-icon>
-            </a>
-          </li>
-        </ul>
+          </div>
+          <div class="project-card__body">
+            <p class="eyebrow">GovTech / PT Grha Indonesia</p>
+            <h3 class="project-card__name">SIPERKASA</h3>
+            <p class="tagline project-card__tagline">Digitizing BPOM pharmacy compliance reporting</p>
+            <dl class="project-card__details">
+              <dt>Context</dt>
+              <dd>Pharmacies had to submit compliance inspection reports via in-person BPOM visits &mdash; a slow,
+                manual process.</dd>
+              <dt>Role</dt>
+              <dd>Built the mobile app enabling pharmacies to submit standardized inspection reports online,
+                eliminating the need for on-site visits.</dd>
+              <dt>Outcome</dt>
+              <dd>Deployed for national regulatory use, with an official onboarding tutorial published by BPOM.</dd>
+            </dl>
+            <ul class="tech-pills">
+              <li>Flutter</li>
+            </ul>
+            <a class="project-card__link" href="https://youtu.be/W5kZV_H9Z7c" target="_blank" rel="noopener">Watch
+              official tutorial &nearr;</a>
+            <p class="project-card__link-caption">Published by BPOM</p>
+          </div>
+        </article>
       </div>
-    </aside>
+    </section>
 
-    <!--
-      - #main-content
-    -->
-
-    <div class="main-content">
-      <!--
-        - #NAVBAR
-      -->
-
-      <nav class="navbar">
-        <ul class="navbar-list">
-          <li class="navbar-item">
-            <button class="navbar-link active" data-nav-link>About</button>
+    <!-- Experience timeline -->
+    <section class="experience" id="experience">
+      <div class="container">
+        <h2 class="section-title">Experience</h2>
+        <ol class="timeline">
+          <li class="timeline__entry timeline__entry--current">
+            <div class="timeline__header">
+              <h3 class="timeline__role">Mobile engineer</h3>
+              <p class="timeline__company">Mirae Asset Sekuritas Indonesia</p>
+              <p class="timeline__duration">Jun 2024 — Now</p>
+            </div>
+            <p class="timeline__achievement">Architected 5 modular Flutter packages integrated into m-stock, a
+              securities trading app with 100K+ downloads. Built an OJK-regulated bond trading module and MAIA, an
+              automated trading strategy configurator.</p>
           </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Resume</button>
+          <li class="timeline__entry">
+            <div class="timeline__header">
+              <h3 class="timeline__role">Mobile developer</h3>
+              <p class="timeline__company">PT Grha Indonesia</p>
+              <p class="timeline__duration">Nov 2021 — Apr 2024</p>
+            </div>
+            <p class="timeline__achievement">Sole mobile developer, owning architecture through deployment. Built
+              B-Living, a smart home IoT app controlling 4 device categories, and SIPERKASA, digitizing BPOM pharmacy
+              compliance reporting for national regulatory use.</p>
           </li>
+        </ol>
+      </div>
+    </section>
 
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Portfolio</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>CV</button>
-          </li>
-
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link>Contact</button>
-          </li>
-        </ul>
-      </nav>
-
-      <!--
-        - #ABOUT
-      -->
-
-      <article class="about active" data-page="about">
-        <header>
-          <h2 class="h2 article-title">About me</h2>
-        </header>
-
-        <section class="about-text">
-          <p>
-            I'm a Mobile App Developer based in Pontianak, Indonesia,
-            specializing in mobile development, particularly adept in Flutter.
-          </p>
-
-          <p>
-            I enjoy crafting clean and efficient code layouts, which not only
-            facilitate easier maintenance during development but also enhance
-            the overall performance of applications.
-          </p>
-        </section>
-
-        <!--
-          - service
-        -->
-
-        <section class="service">
-          <h3 class="h3 service-title">What i'm doing</h3>
-
-          <ul class="service-list">
-            <li class="service-item">
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-dev.svg" alt="Web development icon" width="40" />
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Apps development</h4>
-
-                <p class="service-item-text">
-                  High-quality development of apps at the professional level.
-                </p>
-              </div>
-            </li>
-
-            <li class="service-item">
-              <div class="service-icon-box">
-                <img src="./assets/images/icon-app.svg" alt="mobile app icon" width="40" />
-              </div>
-
-              <div class="service-content-box">
-                <h4 class="h4 service-item-title">Mobile apps</h4>
-
-                <p class="service-item-text">
-                  Professional development of applications for iOS and Android
-                  using Flutter.
-                </p>
-              </div>
-            </li>
+    <!-- Skills -->
+    <section class="skills" id="skills">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills__group">
+          <h3 class="skills__label">Core</h3>
+          <ul class="skills__pills">
+            <li class="skill-pill skill-pill--core">Flutter</li>
+            <li class="skill-pill skill-pill--core">Dart</li>
+            <li class="skill-pill skill-pill--core">BLoC / Cubit</li>
+            <li class="skill-pill skill-pill--core">Clean architecture</li>
           </ul>
-        </section>
-
-        <!--
-          - testimonials modal
-        -->
-
-        <div class="modal-container" data-modal-container>
-          <div class="overlay" data-overlay></div>
-
-          <section class="testimonials-modal">
-            <button class="modal-close-btn" data-modal-close-btn>
-              <ion-icon name="close-outline"></ion-icon>
-            </button>
-          </section>
         </div>
-
-        <!--
-          - clients
-        -->
-
-        <section class="clients">
-          <h3 class="h3 clients-title">Clients</h3>
-
-          <ul class="clients-list has-scrollbar">
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-4-color.png" alt="client logo" />
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-1-color.png" alt="client logo" />
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-2-color.png" alt="client logo" />
-              </a>
-            </li>
-
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/logo-3-color.png" alt="client logo" />
-              </a>
-            </li>
-            <li class="clients-item">
-              <a href="#">
-                <img src="./assets/images/project-6.png" alt="client logo" />
-              </a>
-            </li>
+        <div class="skills__group">
+          <h3 class="skills__label">Also working with</h3>
+          <ul class="skills__pills">
+            <li class="skill-pill">REST API</li>
+            <li class="skill-pill">Firebase</li>
+            <li class="skill-pill">CI/CD</li>
           </ul>
-        </section>
-      </article>
+        </div>
+      </div>
+    </section>
 
-      <!--
-        - #RESUME
-      -->
+    <!-- Certifications + about + contact -->
+    <section class="closing" id="contact">
+      <div class="container">
+        <p class="closing__certs">Certified in: <a href="https://www.dicoding.com/certificates/N9ZO67426XG5"
+            target="_blank" rel="noopener">Menjadi Flutter Developer Expert</a>, <a
+            href="https://www.dicoding.com/certificates/07Z6V3E3YXQR" target="_blank" rel="noopener">Prinsip
+            Pemrograman Flutter SOLID</a> (Dicoding).</p>
 
-      <article class="resume" data-page="resume">
-        <header>
-          <h2 class="h2 article-title">Resume</h2>
-        </header>
-
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Education</h3>
+        <div class="closing__grid">
+          <div class="closing__about">
+            <h2 class="section-title">About</h2>
+            <p>I&rsquo;m a Flutter engineer based in Pontianak, focused on modular architecture and clean,
+              maintainable mobile codebases. My work centers on production fintech apps, where reliability and
+              regulatory rigor aren&rsquo;t optional.</p>
           </div>
 
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">
-                Universitas Widya Dharma Pontianak
-              </h4>
-              <h5 class="h5 timeline-item-subtitle">Sistem Informasi</h5>
-
-              <span>Des 2017 — Aug 2021</span>
-
-              <p class="timeline-text">IPK 3.34</p>
-            </li>
-          </ol>
-        </section>
-
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-
-            <h3 class="h3">Experience</h3>
-          </div>
-
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Flutter Developer</h4>
-              <h5 class="h5 timeline-item-subtitle">
-                PT Mirae Assets Sekuritas Indonesia
-              </h5>
-              <span>June 2024 - Current</span>
-
-              <p class="timeline-text">Playing a key role in developing modular Flutter packages to enhance project
-                scalability and maintainability. My contributions include crafting efficient, reusable solutions
-                tailored to meet diverse application requirements, ensuring seamless performance and an exceptional user
-                experience.</p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">
-                Freelance Software Engineer
-              </h4>
-
-              <span>Feb 2024 - Current</span>
-
-              <p class="timeline-text">
-                Freelance Mobile Developer specializing in Flutter. Skilled in
-                crafting high-quality mobile applications with a keen eye for
-                design and user experience. Proficient in Dart, with a solid
-                understanding of state management solutions and responsive
-                design principles. Committed to delivering projects on time
-                and maintaining clear communication with clients. Always ready
-                to take on challenging projects and provide innovative
-                solutions.
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Project Manager</h4>
-              <h5 class="h5 timeline-item-subtitle">
-                PT Grha Digital Indonesia
-              </h5>
-              <span>Sept 2023 — Feb 2024</span>
-
-              <p class="timeline-text">
-                Project Manager with hands-on experience in managing CRM at PT
-                Pakita Jaya. Although my tenure in this role was brief, it was
-                intense and productive. I successfully navigated the
-                challenges of a dynamic environment, fostering team
-                collaboration and ensuring project deliverables were met on
-                time.
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Senior Software Engineer</h4>
-              <h5 class="h5 timeline-item-subtitle">
-                PT Grha Digital Indonesia
-              </h5>
-              <span>Nov 2021 — Sept 2023</span>
-
-              <p class="timeline-text">
-                Experienced Senior Software Engineer specializing in Flutter.
-                Expert in building robust, scalable mobile applications with a
-                deep understanding of Dart and Flutter framework. Proven
-                ability to lead teams, mentor junior developers, and manage
-                projects to successful completion.
-              </p>
-            </li>
-
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Junior Mobile Developer</h4>
-              <h5 class="h5 timeline-item-subtitle">
-                PT Grha Digital Indonesia
-              </h5>
-              <span>Feb 2021 - Nov 2021</span>
-
-              <p class="timeline-text">
-                Energetic Junior Mobile Developer with a knack for creating
-                innovative mobile applications. Proficient in various
-                programming languages and always eager to learn new
-                technologies. Committed to delivering high-quality results in
-                a fast-paced, collaborative environment.
-              </p>
-            </li>
-          </ol>
-        </section>
-
-        <!--
-           - #Skill
-          -->
-
-        <section class="skill">
-          <h3 class="h3 skills-title">My skills</h3>
-
-          <ul class="skills-list content-card">
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">Flutter / Dart</h5>
-                <data value="90">90%</data>
-                <span class="status">Expert</span>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 90%"></div>
-              </div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">Java Android</h5>
-                <data value="50">50%</data>
-                <span class="status">Intermediate</span>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 50%"></div>
-              </div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">Kotlin</h5>
-                <data value="50">50%</data>
-                <span class="status">Intermediate</span>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 50%"></div>
-              </div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">NestJS</h5>
-                <data value="30">30%</data>
-                <span class="status">Beginner</span>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 30%"></div>
-              </div>
-            </li>
-
-            <li class="skills-item">
-              <div class="title-wrapper">
-                <h5 class="h5">Golang</h5>
-                <data value="20">20%</data>
-                <span class="status">Beginner</span>
-              </div>
-
-              <div class="skill-progress-bg">
-                <div class="skill-progress-fill" style="width: 20%"></div>
-              </div>
-            </li>
-          </ul>
-        </section>
-        <h3 class="h3 tools-title">Tools</h3>
-        <section class="tools-container">
-          <!-- <h3 class="h3 tools-title">Tools</h3> -->
-          <div class="tools-item">
-            <a href="#">
-              <img src="./assets/images/tools-1.png" alt="Android Studio" />
-            </a>
-          </div>
-          <div class="tools-item">
-            <a href="#">
-              <img src="./assets/images/tools-2.png" alt="Visual Code" />
-            </a>
-          </div>
-          <div class="tools-item">
-            <a href="#">
-              <img src="./assets/images/tools-3.png" alt="XCode" />
-            </a>
-          </div>
-        </section>
-      </article>
-
-      <!--
-        - #PORTFOLIO
-      -->
-
-      <article class="portfolio" data-page="portfolio">
-        <header>
-          <h2 class="h2 article-title">Portfolio</h2>
-        </header>
-
-        <section class="projects">
-          <ul class="filter-list">
-            <li class="filter-item">
-              <button class="active" data-filter-btn>All</button>
-            </li>
-
-            <li class="filter-item">
-              <button data-filter-btn>Applications</button>
-            </li>
-            <li class="filter-item">
-              <button data-filter-btn>Module Package</button>
-            </li>
-            <li class="filter-item">
-              <button data-filter-btn>Certificate</button>
-            </li>
-          </ul>
-
-          <div class="filter-select-box">
-            <button class="filter-select" data-select>
-              <div class="select-value" data-selecct-value>
-                Select category
-              </div>
-
-              <div class="select-icon">
-                <ion-icon name="chevron-down"></ion-icon>
-              </div>
-            </button>
-
-            <ul class="select-list">
-              <li class="select-item">
-                <button data-select-item>All</button>
+          <div class="closing__contact">
+            <h2 class="section-title">Contact</h2>
+            <ul class="contact-list">
+              <li>
+                <a href="mailto:very.very.23.5.1999@gmail.com">
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m3 7 9 6 9-6" />
+                  </svg>
+                  very.very.23.5.1999@gmail.com
+                </a>
               </li>
-
-              <li class="select-item">
-                <button data-select-item>Applications</button>
+              <li>
+                <a href="https://www.linkedin.com/in/ve-ry-744879234/" target="_blank" rel="noopener">
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.78 2.65 4.78 6.1V24h-4v-8.5c0-2.03-.04-4.64-2.83-4.64-2.83 0-3.27 2.2-3.27 4.5V24H8V8z" />
+                  </svg>
+                  LinkedIn
+                </a>
               </li>
-
-              <li class="select-item">
-                <button data-select-item>Module Package</button>
-              </li>
-
-              <li class="select-item">
-                <button data-select-item>Certificate</button>
+              <li>
+                <a href="https://github.com/veeery" target="_blank" rel="noopener">
+                  <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path
+                      d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.05.78 2.13v3.16c0 .3.2.67.8.55A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
+                  </svg>
+                  GitHub
+                </a>
               </li>
             </ul>
+            <a class="btn btn--primary closing__cv" href="./assets/very-cv.pdf" download>
+              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12" />
+                <path d="m7 11 5 5 5-5" />
+                <path d="M4 20h16" />
+              </svg>
+              Download CV
+            </a>
           </div>
-
-          <ul class="project-list">
-            <li class="project-item active" data-filter-item data-category="module package">
-              <a href="#">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-9.png" alt="Mirae Asset Bond" loading="lazy" />
-                </figure>
-
-                <h3 class="project-title">Mirae Asset Bond</h3>
-
-                <p class="project-category">Module Package</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="module package">
-              <a href="https://mstock.miraeasset.co.id/maia" , target="_blank">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-7.png" alt="Mirae Asset Intelligence Assistence (MAIA)"
-                    loading="lazy" />
-                </figure>
-
-                <h3 class="project-title">Mirae Asset Intelligence Assistence (MAIA)</h3>
-
-                <p class="project-category">Module Package</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="applications">
-              <a href="#">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-8.png" alt="Mirae Assets Sage Club" loading="lazy" />
-                </figure>
-
-                <h3 class="project-title">Mirae Assets Sage Club</h3>
-
-                <p class="project-category">Applications</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="applications">
-              <a href="#">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-6.png" alt="GKKB" loading="lazy" />
-                </figure>
-
-                <h3 class="project-title">GKKB</h3>
-
-                <p class="project-category">Applications</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="applications">
-              <a href="#">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-3.png" alt="SIPERKASA" loading="lazy" />
-                </figure>
-
-                <h3 class="project-title">SIPERKASA</h3>
-
-                <p class="project-category">Applications</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="applications">
-              <a href="#">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-2.png" alt="Dopio" loading="lazy" />
-                </figure>
-
-                <h3 class="project-title">Dopio</h3>
-
-                <p class="project-category">Applications</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="applications">
-              <a href="#">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/logo-3-color.png" alt="B-Living" loading="lazy" />
-                </figure>
-
-                <h3 class="project-title">B-Living</h3>
-
-                <p class="project-category">Applications</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="applications">
-              <a href="#">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-4.png" alt="GDI Absensi" loading="lazy" />
-                </figure>
-
-                <h3 class="project-title">GDI Absensi</h3>
-
-                <p class="project-category">Applications</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="applications">
-              <a href="#">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/project-5.png" alt="VideoTron" loading="lazy" />
-                </figure>
-
-                <h3 class="project-title">VideoTron</h3>
-
-                <p class="project-category">Applications</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="certificate">
-              <a href="https://www.dicoding.com/certificates/N9ZO67426XG5" target="_blank">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/certificate-1.png" alt="SIPERKASA" loading="lazy" />
-                </figure>
-
-                <h3 class="project-title">
-                  Menjadi Flutter Developer Expert
-                </h3>
-
-                <p class="project-category">Certificate</p>
-              </a>
-            </li>
-            <li class="project-item active" data-filter-item data-category="certificate">
-              <a href="https://www.dicoding.com/certificates/N9ZO66GK8XG5" target="_blank">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/certificate-2.png" alt="SIPERKASA" loading="lazy" />
-                </figure>
-
-                <h3 class="project-title">Pemgrograman dengan Kotlin</h3>
-
-                <p class="project-category">Certificate</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="certificate">
-              <a href="https://www.dicoding.com/certificates/0LZ098OORZ65" target="_blank">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/certificate-3.png" alt="SIPERKASA" loading="lazy" />
-                </figure>
-
-                <h3 class="project-title">
-                  Belajar Membuat Aplikasi Back-End
-                </h3>
-
-                <p class="project-category">Certificate</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="certificate">
-              <a href="https://www.dicoding.com/certificates/ERZRGY7N2PYV" target="_blank">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/certificate-4.png" alt="SIPERKASA" loading="lazy" />
-                </figure>
-
-                <h3 class="project-title">
-                  Cloud Practitioner Essentials AWS
-                </h3>
-
-                <p class="project-category">Certificate</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="certificate">
-              <a href="https://www.dicoding.com/certificates/ERZR1MJ3WZYV" target="_blank">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/certificate-5.png" alt="SIPERKASA" loading="lazy" />
-                </figure>
-
-                <h3 class="project-title">Visualisasi Data</h3>
-
-                <p class="project-category">Certificate</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="certificate">
-              <a href="https://www.dicoding.com/certificates/07Z6V3E3YXQR" target="_blank">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/certificate-5.png" alt="SIPERKASA" loading="lazy" />
-                </figure>
-
-                <h3 class="project-title">
-                  Prinsip Pemgrograman Flutter SOLID
-                </h3>
-
-                <p class="project-category">Certificate</p>
-              </a>
-            </li>
-
-            <li class="project-item active" data-filter-item data-category="certificate">
-              <a href="https://www.dicoding.com/certificates/07Z6V3E3YXQR" target="_blank">
-                <figure class="project-img">
-                  <div class="project-item-icon-box">
-                    <ion-icon name="eye-outline"></ion-icon>
-                  </div>
-
-                  <img src="./assets/images/certificate-7.png" alt="SIPERKASA" loading="lazy" />
-                </figure>
-
-                <h3 class="project-title">
-                  Cloud Practitioner Essentials AWS
-                </h3>
-
-                <p class="project-category">Certificate</p>
-              </a>
-            </li>
-          </ul>
-        </section>
-      </article>
-
-      <!-- CV 
-        -->
-
-      <article class="cv" data-page="cv">
-        <header>
-          <h2 class="h2 article-title">CV</h2>
-        </header>
-        <div class="cv-container">
-          <a href="https://drive.google.com/drive/folders/1zQnL5YPOmFgjw_swfFaKNxDeM5pNsbEO?usp=sharing"
-            target="_blank">Download CV</a>
         </div>
-      </article>
-
-      <!--
-        - #CONTACT
-        -->
-
-      <article class="contact" data-page="contact">
-        <header>
-          <h2 class="h2 article-title">Contact</h2>
-        </header>
-
-        <section class="mapbox" data-mapbox>
-          <figure>
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63837.08094463586!2d109.29035087668!3d-0.03539484084936412!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e1d58f604b0799b%3A0x511ef9501fc9ffe3!2sPontianak%2C%20West%20Kalimantan!5e0!3m2!1sen!2sid!4v1715110528471!5m2!1sen!2sid"
-              width="600" height="450" style="border: 0" allowfullscreen="" loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"></iframe>
-          </figure>
-        </section>
-
-        <section class="contact-form">
-          <h3 class="h3 form-title">Contact Form</h3>
-
-          <form action="#" class="form" data-form>
-            <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input />
-
-              <input type="email" name="email" class="form-input" placeholder="Email address" required
-                data-form-input />
-            </div>
-
-            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-
-            <button class="form-btn" type="submit" disabled data-form-btn>
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
-          </form>
-        </section>
-      </article>
-    </div>
+      </div>
+    </section>
   </main>
 
-  <!--
-    - custom js link
-  -->
-  <script src="./assets/js/script.js"></script>
+  <!-- Mobile bottom nav: always visible below the tablet breakpoint -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Mobile navigation">
+    <a href="#projects" class="bottom-nav__item" data-nav-link="projects">
+      <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      </svg>
+      <span>Projects</span>
+    </a>
+    <a href="#experience" class="bottom-nav__item" data-nav-link="experience">
+      <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="7" width="18" height="13" rx="2" />
+        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      </svg>
+      <span>Experience</span>
+    </a>
+    <a href="#contact" class="bottom-nav__item" data-nav-link="contact">
+      <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="m3 7 9 6 9-6" />
+      </svg>
+      <span>Contact</span>
+    </a>
+    <button class="bottom-nav__item" data-theme-toggle aria-label="Toggle dark mode">
+      <span class="bottom-nav__icon theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
+      <span class="bottom-nav__icon theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
+      <span>Theme</span>
+    </button>
+  </nav>
 
-  <!--
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script src="./assets/js/main.js"></script>
 </body>
 
 </html>
