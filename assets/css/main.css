@@ -15,7 +15,9 @@
 
   /* Spacing */
   --space-card: 2.5rem;
-  --space-section: clamp(4rem, 10vw, 7rem);
+  /* Single rhythm value between sections — do not also add per-section
+     padding-block, or adjacent sections' spacing stacks unpredictably. */
+  --section-gap: clamp(4.5rem, 9vw, 7rem);
 
   /* Accent is shared by both themes */
   --accent: #2F6F62;
@@ -28,6 +30,7 @@
   --text-secondary: #5A5040;
   --text-muted: #9A8F78;
   --border: #C9A87A;
+  --panel-bg: #FBF6EC;
 }
 
 :root[data-theme="dark"] {
@@ -36,6 +39,7 @@
   --text-secondary: #B8AC98;
   --text-muted: #8A8070;
   --border: #5A4E3D;
+  --panel-bg: #27211C;
 }
 
 /* ==========================================================================
@@ -75,7 +79,7 @@ a {
 }
 
 .container {
-  width: min(100% - 3rem, 68rem);
+  width: min(100% - 3rem, 76rem);
   margin-inline: auto;
 }
 
@@ -112,8 +116,14 @@ h3 {
   margin-bottom: 2rem;
 }
 
-section {
-  padding-block: var(--space-section);
+/* Rhythm lives on the gap between sections, not on each section's own
+   padding, so adjacent sections never stack two paddings into one gap. */
+main > section + section {
+  margin-top: var(--section-gap);
+}
+
+main > section:last-of-type {
+  padding-bottom: var(--section-gap);
 }
 
 /* ==========================================================================
@@ -353,7 +363,7 @@ body {
   padding: var(--space-card);
   border: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
   border-radius: var(--radius-card);
-  background: color-mix(in srgb, var(--text) 3%, var(--bg));
+  background: var(--panel-bg);
 }
 
 .project-card + .project-card {
@@ -507,20 +517,27 @@ body {
 .timeline__entry {
   position: relative;
   padding-left: 2.25rem;
-  padding-bottom: 2.75rem;
 }
 
-.timeline__entry:last-child {
-  padding-bottom: 0;
+.timeline__entry + .timeline__entry {
+  margin-top: 1.5rem;
 }
 
-/* Thin connecting line */
+/* Bordered panel — same visual language as the project cards */
+.timeline__panel {
+  border: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  border-radius: var(--radius-card);
+  background: var(--panel-bg);
+  padding: 1.75rem 2rem;
+}
+
+/* Thin connecting line, in the rail to the left of the panel */
 .timeline__entry::before {
   content: "";
   position: absolute;
   left: 0.4rem;
-  top: 0.5rem;
-  bottom: -0.5rem;
+  top: 2.4rem;
+  bottom: -1.5rem;
   width: 1px;
   background: color-mix(in srgb, var(--border) 70%, transparent);
 }
@@ -534,7 +551,7 @@ body {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.4rem;
+  top: 2rem;
   width: 0.85rem;
   height: 0.85rem;
   border-radius: 50%;
@@ -573,6 +590,14 @@ body {
 /* ==========================================================================
    Skills
    ========================================================================== */
+
+/* Bordered panel — same visual language as the project cards */
+.skills__panel {
+  border: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  border-radius: var(--radius-card);
+  background: var(--panel-bg);
+  padding: var(--space-card);
+}
 
 .skills__group + .skills__group {
   margin-top: 1.75rem;
@@ -613,10 +638,6 @@ body {
 /* ==========================================================================
    Closing: certifications + about + contact
    ========================================================================== */
-
-.closing {
-  padding-bottom: calc(var(--space-section) + 2rem);
-}
 
 .closing__certs {
   font-size: 0.85rem;
@@ -680,5 +701,45 @@ body {
   .closing__grid {
     grid-template-columns: 1fr;
     gap: 2.75rem;
+  }
+}
+
+/* ==========================================================================
+   Floating contact button
+   Stays reachable regardless of scroll position or top-nav auto-hide state.
+   ========================================================================== */
+
+.fab-contact {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 150;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-on);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--text) 25%, transparent);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.fab-contact:hover {
+  background: color-mix(in srgb, var(--accent) 85%, var(--text));
+  transform: translateY(-2px);
+}
+
+.fab-contact svg {
+  width: 22px;
+  height: 22px;
+}
+
+@media (max-width: 767px) {
+  .fab-contact {
+    right: 1rem;
+    /* Sit clear of the fixed bottom nav */
+    bottom: calc(4.5rem + 1rem);
   }
 }
