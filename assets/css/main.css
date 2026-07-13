@@ -286,9 +286,26 @@ body {
    ========================================================================== */
 
 .hero {
+  position: relative;
   display: flex;
   align-items: center;
   min-height: calc(88svh - 4rem);
+  overflow: hidden;
+}
+
+/* Decorative low-poly texture — sits behind hero content, never above it */
+.hero__pattern {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .hero__name {
@@ -299,6 +316,55 @@ body {
 .hero__tagline {
   font-size: clamp(1.15rem, 2.5vw, 1.5rem);
   max-width: 32ch;
+}
+
+.hero__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -0.3rem;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.35;
+  animation: status-pulse 2s ease-out infinite;
+}
+
+@keyframes status-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.35;
+  }
+
+  70%,
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot::after {
+    animation: none;
+    display: none;
+  }
 }
 
 .hero__ctas {
@@ -356,6 +422,7 @@ body {
    ========================================================================== */
 
 .project-card {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: clamp(1.5rem, 4vw, 3.5rem);
@@ -364,6 +431,26 @@ body {
   border: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
   border-radius: var(--radius-card);
   background: var(--panel-bg);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--text) 12%, transparent);
+}
+
+/* Editorial index tag, breaking the card's top border like a label */
+.project-card__index {
+  position: absolute;
+  top: 0;
+  left: 2rem;
+  transform: translateY(-50%);
+  padding: 0 0.6rem;
+  background: var(--bg);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--text-muted);
 }
 
 .project-card + .project-card {
@@ -741,5 +828,29 @@ body {
     right: 1rem;
     /* Sit clear of the fixed bottom nav */
     bottom: calc(4.5rem + 1rem);
+  }
+}
+
+/* ==========================================================================
+   Scroll-reveal
+   Sections fade in and shift up slightly as they enter the viewport.
+   ========================================================================== */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

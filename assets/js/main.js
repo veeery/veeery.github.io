@@ -48,3 +48,26 @@ var spyObserver = new IntersectionObserver(function (entries) {
 spySections.forEach(function (section) {
   spyObserver.observe(section);
 });
+
+/* Scroll-reveal: fade + shift sections in as they enter the viewport.
+   Skipped entirely for prefers-reduced-motion — content just shows immediately. */
+
+var revealEls = document.querySelectorAll("[data-reveal]");
+var prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (prefersReducedMotion) {
+  revealEls.forEach(function (el) { el.classList.add("is-revealed"); });
+} else {
+  var revealObserver = new IntersectionObserver(function (entries, observer) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-revealed");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: "0px 0px -10% 0px" });
+
+  revealEls.forEach(function (el) {
+    revealObserver.observe(el);
+  });
+}
