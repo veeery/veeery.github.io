@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400&family=Inter:wght@400;500;600&display=swap"
     rel="stylesheet" />
 
   <link rel="stylesheet" href="./assets/css/main.css" />
@@ -32,362 +32,262 @@
 
 <body>
 
-  <!-- Desktop top nav: auto-hides on scroll down, reappears on scroll up -->
-  <header class="top-nav" id="top-nav">
-    <div class="container top-nav__inner">
-      <a href="#home" class="top-nav__logo">Very</a>
-      <nav class="top-nav__links" aria-label="Primary">
-        <a href="#projects" data-nav-link="projects">Projects</a>
-        <a href="#experience" data-nav-link="experience">Experience</a>
-        <a href="#contact" data-nav-link="contact">Contact</a>
-      </nav>
-      <button class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode">
-        <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
-        <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
-      </button>
-    </div>
-  </header>
+  <!-- Site-wide low-poly facet pattern. Fixed to the viewport (not the document)
+       so it reads as one calm backdrop rather than something that scrolls past —
+       accent/border only, kept faint enough to never fight text contrast. -->
+  <svg class="bg-pattern" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"
+    focusable="false">
+    <polygon points="60,40 230,120 20,230" fill="var(--accent)" opacity="0.07" />
+    <polygon points="1250,60 1420,140 1270,260" fill="var(--border)" opacity="0.06" transform="rotate(10 1310 150)" />
+    <polygon points="40,650 200,600 140,780" fill="var(--border)" opacity="0.07" transform="rotate(-12 130 700)" />
+    <polygon points="1300,620 1430,700 1350,820" fill="var(--accent)" opacity="0.05" transform="rotate(18 1360 700)" />
+    <polygon points="120,380 260,330 230,470" fill="var(--border)" opacity="0.04" transform="rotate(22 200 390)" />
+    <polygon points="1180,340 1330,290 1300,430" fill="var(--accent)" opacity="0.05" transform="rotate(-15 1260 350)" />
+    <polygon points="520,40 660,10 620,140" fill="var(--accent)" opacity="0.05" transform="rotate(-8 590 80)" />
+    <polygon points="840,60 980,20 950,150" fill="var(--border)" opacity="0.05" transform="rotate(14 920 90)" />
+    <polygon points="30,840 160,880 70,900" fill="var(--accent)" opacity="0.06" />
+    <polygon points="1380,850 1430,820 1430,900" fill="var(--border)" opacity="0.06" />
+    <polygon points="700,850 830,820 790,900" fill="var(--border)" opacity="0.04" />
+    <polygon points="1050,80 1150,40 1140,160" fill="var(--accent)" opacity="0.06" transform="rotate(20 1100 90)" />
+  </svg>
+
+  <!-- Fixed logo + theme toggle: persistent regardless of scroll, no top-bar header -->
+  <a href="#home" class="site-logo">V.</a>
+
+  <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">
+    <span class="theme-toggle__label--dark"></span><span class="theme-toggle__label--light"></span>
+  </button>
+
+  <!-- Desktop rail nav: dots always visible, label reveals on hover -->
+  <nav class="rail-nav" aria-label="Primary">
+    <a href="#home" class="rail-nav__item" data-nav-link="home"><span class="rail-nav__dot"></span><span
+        class="rail-nav__label">Home</span></a>
+    <a href="#projects" class="rail-nav__item" data-nav-link="projects"><span class="rail-nav__dot"></span><span
+        class="rail-nav__label">Projects</span></a>
+    <a href="#experience" class="rail-nav__item" data-nav-link="experience"><span class="rail-nav__dot"></span><span
+        class="rail-nav__label">Experience</span></a>
+    <a href="#about" class="rail-nav__item" data-nav-link="about"><span class="rail-nav__dot"></span><span
+        class="rail-nav__label">About</span></a>
+    <a href="#contact" class="rail-nav__item" data-nav-link="contact"><span class="rail-nav__dot"></span><span
+        class="rail-nav__label">Contact</span></a>
+  </nav>
 
   <main>
     <!-- Hero -->
-    <section class="hero" id="home">
-      <!-- Decorative low-poly texture, hand-placed (not tiled/randomized) — purely
-           background, kept low-opacity so it never competes with text contrast -->
-      <svg class="hero__pattern" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"
-        focusable="false">
-        <polygon points="70,30 230,110 30,225" fill="var(--accent)" opacity="0.05" />
-        <polygon points="960,50 1140,130 990,270" fill="var(--border)" opacity="0.05"
-          transform="rotate(15 1020 150)" />
-        <polygon points="290,610 420,515 375,730" fill="var(--border)" opacity="0.04"
-          transform="rotate(-10 370 620)" />
-        <polygon points="700,690 865,600 780,790" fill="var(--accent)" opacity="0.05" transform="rotate(8 780 690)" />
-        <polygon points="1050,510 1190,425 1155,610" fill="var(--accent)" opacity="0.04"
-          transform="rotate(-20 1120 510)" />
-        <polygon points="140,345 265,295 235,435" fill="var(--border)" opacity="0.05"
-          transform="rotate(25 220 360)" />
-        <polygon points="495,75 625,35 600,185" fill="var(--accent)" opacity="0.04" transform="rotate(-15 570 100)" />
-        <polygon points="850,315 965,255 935,405" fill="var(--border)" opacity="0.06"
-          transform="rotate(12 910 320)" />
-        <polygon points="55,545 185,600 95,705" fill="var(--accent)" opacity="0.05" transform="rotate(-8 110 610)" />
-        <polygon points="995,115 1085,55 1105,185" fill="var(--border)" opacity="0.04"
-          transform="rotate(20 1050 110)" />
-      </svg>
-      <div class="container">
-        <p class="eyebrow">Flutter engineer</p>
-        <h1 class="hero__name">Very</h1>
-        <p class="tagline hero__tagline">Building modular, production-grade mobile apps.</p>
-        <p class="hero__status">
-          <span class="status-dot" aria-hidden="true"></span>
-          Currently building at Mirae Asset
-        </p>
-        <div class="hero__ctas">
-          <!-- CV file not in the repo yet — drop the final PDF at assets/very-cv.pdf -->
-          <a class="btn btn--primary" href="./assets/very-cv.pdf" download>
-            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3v12" />
-              <path d="m7 11 5 5 5-5" />
-              <path d="M4 20h16" />
-            </svg>
-            Download CV
-          </a>
-          <a class="btn" href="mailto:veeery23@gmail.com">
-            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <path d="m3 7 9 6 9-6" />
-            </svg>
-            Email
-          </a>
-          <a class="btn" href="https://www.linkedin.com/in/ve-ry-744879234/" target="_blank" rel="noopener">
-            <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.78 2.65 4.78 6.1V24h-4v-8.5c0-2.03-.04-4.64-2.83-4.64-2.83 0-3.27 2.2-3.27 4.5V24H8V8z" />
-            </svg>
-            LinkedIn
-          </a>
-          <a class="btn" href="https://github.com/veeery" target="_blank" rel="noopener">
-            <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.05.78 2.13v3.16c0 .3.2.67.8.55A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
-            </svg>
-            GitHub
-          </a>
-        </div>
+    <section class="hero" id="home" data-reveal-group>
+      <p class="eyebrow" data-reveal>01 — Flutter Engineer, Fintech &amp; IoT</p>
+      <h1 class="hero__name" data-reveal>Very</h1>
+      <div class="hero__tagline-row" data-reveal>
+        <span class="hero__rule" aria-hidden="true"></span>
+        <p class="hero__tagline">Building the mobile layer of an OJK-regulated trading platform used by 100K+
+          people, one modular Flutter package at a time.</p>
+      </div>
+      <div class="hero__ctas" data-reveal>
+        <!-- CV file not in the repo yet — drop the final PDF at assets/very-resume.pdf -->
+        <a class="btn--primary" href="./assets/very-resume.pdf" download>Download CV</a>
+        <a class="text-link" href="mailto:veeery23@gmail.com">Email ↗</a>
+        <a class="text-link" href="https://www.linkedin.com/in/ve-ry-744879234/" target="_blank"
+          rel="noopener">LinkedIn ↗</a>
+        <a class="text-link" href="https://github.com/veeery" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </section>
 
     <!-- Featured projects -->
-    <section class="projects" id="projects" data-reveal>
-      <div class="container">
-        <h2 class="section-title">Featured projects</h2>
-
-        <article class="project-card">
-          <span class="project-card__index" aria-hidden="true">01</span>
-          <div class="project-card__visual">
-            <div class="phone-frame">
-              <div class="phone-frame__screen">
-                <!-- Replace this placeholder with a real screenshot:
-                     <img src="./assets/images/maia-screenshot.png" alt="MAIA strategy configuration screen" /> -->
-                <span class="phone-frame__placeholder">MAIA<br /><small>Screenshot coming soon</small></span>
-              </div>
-            </div>
-          </div>
-          <div class="project-card__body">
-            <p class="eyebrow">Fintech / Mirae Asset Sekuritas Indonesia</p>
-            <h3 class="project-card__name">MAIA</h3>
-            <p class="tagline project-card__tagline">Mirae Asset Intelligence Assistant</p>
-            <dl class="project-card__details">
-              <dt>Context</dt>
-              <dd>Retail traders needed a way to configure automated trading strategies without manual rule-writing,
-                within Mirae Asset&rsquo;s flagship trading app (m-stock).</dd>
-              <dt>Role</dt>
-              <dd>Architected and built MAIA as a standalone modular Flutter package &mdash; a 5-step configuration
-                flow (allocation, trading parameters, entry/exit conditions, backtesting) with both preset templates
-                and advanced custom modes.</dd>
-              <dt>Outcome</dt>
-              <dd>Shipped as a production feature inside m-stock, a securities trading app with 100K+ downloads, in an
-                OJK-regulated environment.</dd>
-            </dl>
-            <ul class="tech-pills">
-              <li>Flutter</li>
-              <li>BLoC / Cubit</li>
-              <li>Clean Architecture</li>
-            </ul>
-            <!-- Uncomment once the unlisted YouTube demo is recorded:
-            <a class="project-card__link" href="PASTE_UNLISTED_YOUTUBE_LINK" target="_blank" rel="noopener">Watch demo &nearr;</a> -->
-          </div>
-        </article>
-
-        <article class="project-card">
-          <span class="project-card__index" aria-hidden="true">02</span>
-          <div class="project-card__visual">
-            <div class="phone-frame">
-              <div class="phone-frame__screen">
-                <span class="phone-frame__placeholder">B-Living<br /><small>Screenshot coming soon</small></span>
-              </div>
-            </div>
-          </div>
-          <div class="project-card__body">
-            <p class="eyebrow">IoT / PT Grha Indonesia</p>
-            <h3 class="project-card__name">B-Living</h3>
-            <p class="tagline project-card__tagline">Smart home IoT application</p>
-            <dl class="project-card__details">
-              <dt>Context</dt>
-              <dd>No existing mobile solution to control and schedule multiple smart home device types from one app.
-              </dd>
-              <dt>Role</dt>
-              <dd>Sole mobile developer &mdash; owned the app end-to-end from architecture to deployment, controlling 4
-                device categories (AC, CCTV, lighting with dimmer controls, smart door locks), including scheduling,
-                device grouping, and remote access.</dd>
-              <dt>Outcome</dt>
-              <dd>Delivered a full production IoT control app as the only mobile engineer on the project.</dd>
-            </dl>
-            <ul class="tech-pills">
-              <li>Flutter</li>
-              <li>BLoC / Cubit</li>
-            </ul>
-            <!-- Uncomment once the unlisted YouTube demo is recorded:
-            <a class="project-card__link" href="PASTE_UNLISTED_YOUTUBE_LINK" target="_blank" rel="noopener">Watch demo &nearr;</a> -->
-          </div>
-        </article>
-
-        <article class="project-card">
-          <span class="project-card__index" aria-hidden="true">03</span>
-          <div class="project-card__visual">
-            <div class="phone-frame">
-              <div class="phone-frame__screen">
-                <span class="phone-frame__placeholder">SIPERKASA<br /><small>Screenshot coming soon</small></span>
-              </div>
-            </div>
-          </div>
-          <div class="project-card__body">
-            <p class="eyebrow">GovTech / PT Grha Indonesia</p>
-            <h3 class="project-card__name">SIPERKASA</h3>
-            <p class="tagline project-card__tagline">Digitizing BPOM pharmacy compliance reporting</p>
-            <dl class="project-card__details">
-              <dt>Context</dt>
-              <dd>Pharmacies had to submit compliance inspection reports via in-person BPOM visits &mdash; a slow,
-                manual process.</dd>
-              <dt>Role</dt>
-              <dd>Built the mobile app enabling pharmacies to submit standardized inspection reports online,
-                eliminating the need for on-site visits.</dd>
-              <dt>Outcome</dt>
-              <dd>Deployed for national regulatory use, with an official onboarding tutorial published by BPOM.</dd>
-            </dl>
-            <ul class="tech-pills">
-              <li>Flutter</li>
-            </ul>
-            <a class="project-card__link" href="https://youtu.be/W5kZV_H9Z7c" target="_blank" rel="noopener">Watch
-              official tutorial &nearr;</a>
-            <p class="project-card__link-caption">Published by BPOM</p>
-          </div>
-        </article>
+    <section class="projects" id="projects" data-reveal-group>
+      <div class="section-header" data-reveal>
+        <p class="eyebrow">02 — Featured projects</p>
+        <h2 class="section-title">Shipped, not shelved</h2>
       </div>
-    </section>
 
-    <!-- Experience timeline -->
-    <section class="experience" id="experience" data-reveal>
-      <div class="container">
-        <h2 class="section-title">Experience</h2>
-        <ol class="timeline">
-          <li class="timeline__entry timeline__entry--current">
-            <div class="timeline__panel">
-              <div class="timeline__header">
-                <h3 class="timeline__role">Mobile engineer</h3>
-                <p class="timeline__company">Mirae Asset Sekuritas Indonesia</p>
-                <p class="timeline__duration">Jun 2024 — Now</p>
-              </div>
-              <p class="timeline__achievement">Architected 5 modular Flutter packages integrated into m-stock, a
-                securities trading app with 100K+ downloads. Built an OJK-regulated bond trading module and MAIA, an
-                automated trading strategy configurator.</p>
-            </div>
-          </li>
-          <li class="timeline__entry">
-            <div class="timeline__panel">
-              <div class="timeline__header">
-                <h3 class="timeline__role">Mobile developer</h3>
-                <p class="timeline__company">PT Grha Indonesia</p>
-                <p class="timeline__duration">Nov 2021 — Apr 2024</p>
-              </div>
-              <p class="timeline__achievement">Sole mobile developer, owning architecture through deployment. Built
-                B-Living, a smart home IoT app controlling 4 device categories, and SIPERKASA, digitizing BPOM pharmacy
-                compliance reporting for national regulatory use.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Skills -->
-    <section class="skills" id="skills" data-reveal>
-      <div class="container">
-        <h2 class="section-title">Skills</h2>
-        <div class="skills__panel">
-          <div class="skills__group">
-            <h3 class="skills__label">Core</h3>
-            <ul class="skills__pills">
-              <li class="skill-pill skill-pill--core">Flutter</li>
-              <li class="skill-pill skill-pill--core">Dart</li>
-              <li class="skill-pill skill-pill--core">BLoC / Cubit</li>
-              <li class="skill-pill skill-pill--core">Clean architecture</li>
-            </ul>
-          </div>
-          <div class="skills__group">
-            <h3 class="skills__label">Also working with</h3>
-            <ul class="skills__pills">
-              <li class="skill-pill">REST API</li>
-              <li class="skill-pill">Firebase</li>
-              <li class="skill-pill">CI/CD</li>
-            </ul>
+      <!-- M-Stock is the parent app; MAIA/Bonds/OOA Margin/Forgot-Password/Sage Club
+           are packages shipped inside it, not standalone apps — the 100K+ download
+           count belongs to the platform, not to any one module. -->
+      <article class="project-row" data-reveal>
+        <span class="project-row__ghost" aria-hidden="true">01</span>
+        <div class="project-row__stat">
+          <div class="metric-big">100K+</div>
+          <div class="metric-label">app downloads</div>
+          <div class="chips-col">
+            <span class="chip">OJK-regulated</span>
+            <span class="chip">5 modules shipped</span>
           </div>
         </div>
-      </div>
+        <div class="project-row__text">
+          <div class="project-row__name-line">
+            <h3 class="project-row__name">M-Stock</h3>
+            <span class="project-row__fullname">Mirae Asset&rsquo;s flagship trading app</span>
+          </div>
+          <p class="line-body">I didn&rsquo;t build m-stock itself &mdash; I shipped 5 of its modules as standalone
+            Flutter packages, each one plugged into the main app.</p>
+
+          <p class="line-label">MAIA</p>
+          <p class="line-body">Automated trading strategy configurator. Preset templates or a 5-step advanced
+            builder: allocation, parameters, entry/exit, backtest.</p>
+
+          <p class="line-label">Bonds</p>
+          <p class="line-body">Retail bond trading across 3 instrument types (ORI, SR, FR), purchase to redemption
+            to portfolio tracking.</p>
+
+          <p class="line-label">OOA Margin</p>
+          <p class="line-body">Digitized the margin account opening flow, replacing a legacy web form with
+            KSEI/OJK-compliant native steps.</p>
+
+          <p class="line-label">Forgot/Change Password</p>
+          <p class="line-body">OTP-based auth recovery flow.</p>
+
+          <p class="line-label">Sage Club</p>
+          <p class="line-body">Wealth management features within m-stock.</p>
+          <!-- Uncomment once the unlisted YouTube demo for MAIA is recorded:
+          <a class="text-link project-row__link" href="PASTE_UNLISTED_YOUTUBE_LINK" target="_blank" rel="noopener">Watch MAIA demo ↗</a> -->
+        </div>
+      </article>
+
+      <article class="project-row" data-reveal>
+        <span class="project-row__ghost" aria-hidden="true">02</span>
+        <div class="project-row__stat">
+          <div class="metric-big">4</div>
+          <div class="metric-label">device categories</div>
+          <div class="chips-col">
+            <span class="chip">Sole mobile developer</span>
+            <span class="chip">Scheduling &amp; remote access</span>
+          </div>
+        </div>
+        <div class="project-row__text">
+          <div class="project-row__name-line">
+            <h3 class="project-row__name">B-Living</h3>
+            <span class="project-row__fullname">Smart home control app</span>
+          </div>
+          <p class="line-body">I was the only mobile engineer on this one &mdash; architecture, UI, every API
+            integration, mine end to end.</p>
+          <p class="line-body">It reaches into a home&rsquo;s AC, CCTV, dimmable lighting, and smart locks, with
+            room grouping and schedules that run without opening the app.</p>
+          <!-- Uncomment once the unlisted YouTube demo is recorded:
+          <a class="text-link project-row__link" href="PASTE_UNLISTED_YOUTUBE_LINK" target="_blank" rel="noopener">Watch demo ↗</a> -->
+        </div>
+      </article>
+
+      <article class="project-row" data-reveal>
+        <span class="project-row__ghost" aria-hidden="true">03</span>
+        <div class="project-row__stat">
+          <div class="metric-big">0</div>
+          <div class="metric-label">on-site visits required</div>
+          <div class="chips-col">
+            <span class="chip">BPOM compliance</span>
+            <span class="chip">Standardized inspection reports</span>
+          </div>
+        </div>
+        <div class="project-row__text">
+          <div class="project-row__name-line">
+            <h3 class="project-row__name">SIPERKASA</h3>
+            <span class="project-row__fullname">Pharmacy compliance reporting for BPOM</span>
+          </div>
+          <p class="line-label">Before</p>
+          <p class="line-body">Pharmacies filed compliance reports by hosting an in-person BPOM inspection.</p>
+          <p class="line-label">Now</p>
+          <p class="line-body">Standardized reports submit from the app &mdash; the on-site visit becomes optional,
+            not required.</p>
+          <a class="text-link project-row__link" href="https://youtu.be/W5kZV_H9Z7c" target="_blank"
+            rel="noopener">Watch official tutorial ↗</a>
+          <p class="project-row__link-caption">Published by BPOM</p>
+        </div>
+      </article>
     </section>
 
-    <!-- Certifications + about + contact -->
-    <section class="closing" id="contact" data-reveal>
-      <div class="container">
-        <p class="closing__certs">Certified in: <a href="https://www.dicoding.com/certificates/N9ZO67426XG5"
+    <!-- Experience -->
+    <section class="experience" id="experience" data-reveal-group>
+      <div class="section-header" data-reveal>
+        <p class="eyebrow">03 — Experience</p>
+        <h2 class="section-title">Four and a half years, two teams</h2>
+      </div>
+
+      <article class="exp-row" data-reveal>
+        <div class="exp-row__year">2024</div>
+        <div class="exp-row__content">
+          <p class="exp-row__location">Jun 2024 — Present · Jakarta (Remote)</p>
+          <h3 class="exp-row__company">Mirae Asset Sekuritas Indonesia</h3>
+          <p class="exp-row__role">Mobile Engineer</p>
+          <ul class="exp-row__bullets">
+            <li>5 modular Flutter packages shipped into m-stock, the firm&rsquo;s trading app with 100K+ downloads.
+            </li>
+            <li>Built MAIA&rsquo;s 5-step strategy configurator, backtesting included.</li>
+            <li>Digitized margin account onboarding &mdash; replaced a legacy web form with a native, OJK-compliant
+              flow.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="exp-row" data-reveal>
+        <div class="exp-row__year">2021</div>
+        <div class="exp-row__content">
+          <p class="exp-row__location">Nov 2021 — Apr 2024 · Pontianak (Onsite)</p>
+          <h3 class="exp-row__company">PT Grha Digital Indonesia</h3>
+          <p class="exp-row__role">Mobile Developer</p>
+          <ul class="exp-row__bullets">
+            <li>Sole mobile engineer &mdash; owned architecture through deployment.</li>
+            <li>B-Living: smart home app spanning 4 device categories.</li>
+            <li>SIPERKASA: took BPOM pharmacy compliance reporting fully online.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about" data-reveal-group>
+      <div class="section-header" data-reveal>
+        <p class="eyebrow">04 — About</p>
+        <h2 class="section-title">Off the resume</h2>
+      </div>
+      <div data-reveal>
+        <p class="about__lead"><span class="about__drop-cap">I</span>&rsquo;m Very, a Flutter engineer based in
+          Pontianak, Indonesia. Over four and a half years I&rsquo;ve shipped mobile software for a regulated
+          securities platform and, before that, built an entire company&rsquo;s mobile presence alone &mdash; a
+          smart-home controller, a government compliance tool, the standards other projects there followed after.
+        </p>
+        <p class="about__para">Most of my work lives in Clean Architecture and BLoC/Cubit, because state bugs in a
+          trading app aren&rsquo;t cosmetic. I use Claude and Copilot daily to move faster without skipping review.
+        </p>
+        <p class="about__edu">Computer Science, Universitas Widya Dharma</p>
+        <p class="about__certs">Certified in: <a href="https://www.dicoding.com/certificates/N9ZO67426XG5"
             target="_blank" rel="noopener">Menjadi Flutter Developer Expert</a>, <a
             href="https://www.dicoding.com/certificates/07Z6V3E3YXQR" target="_blank" rel="noopener">Prinsip
             Pemrograman Flutter SOLID</a> (Dicoding).</p>
-
-        <div class="closing__grid">
-          <div class="closing__about">
-            <h2 class="section-title">About</h2>
-            <p>I&rsquo;m a Flutter engineer based in Pontianak, focused on modular architecture and clean,
-              maintainable mobile codebases. My work centers on production fintech apps, where reliability and
-              regulatory rigor aren&rsquo;t optional.</p>
-          </div>
-
-          <div class="closing__contact">
-            <h2 class="section-title">Contact</h2>
-            <ul class="contact-list">
-              <li>
-                <a href="mailto:veeery23@gmail.com">
-                  <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="5" width="18" height="14" rx="2" />
-                    <path d="m3 7 9 6 9-6" />
-                  </svg>
-                  veeery23@gmail.com
-                </a>
-              </li>
-              <li>
-                <a href="https://www.linkedin.com/in/ve-ry-744879234/" target="_blank" rel="noopener">
-                  <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path
-                      d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.78 2.65 4.78 6.1V24h-4v-8.5c0-2.03-.04-4.64-2.83-4.64-2.83 0-3.27 2.2-3.27 4.5V24H8V8z" />
-                  </svg>
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a href="https://github.com/veeery" target="_blank" rel="noopener">
-                  <svg class="btn__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path
-                      d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.15c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.05.78 2.13v3.16c0 .3.2.67.8.55A11.52 11.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z" />
-                  </svg>
-                  GitHub
-                </a>
-              </li>
-            </ul>
-            <a class="btn btn--primary closing__cv" href="./assets/very-cv.pdf" download>
-              <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3v12" />
-                <path d="m7 11 5 5 5-5" />
-                <path d="M4 20h16" />
-              </svg>
-              Download CV
-            </a>
-          </div>
-        </div>
       </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact" data-reveal-group>
+      <div class="section-header" data-reveal>
+        <p class="eyebrow">05 — Contact</p>
+        <h2 class="section-title">Say hello</h2>
+      </div>
+      <div class="contact-links" data-reveal>
+        <a class="contact-link" href="mailto:veeery23@gmail.com">
+          <span class="contact-link__label">Email</span><span
+            class="contact-link__value">veeery23@gmail.com</span>
+        </a>
+        <a class="contact-link" href="https://www.linkedin.com/in/ve-ry-744879234/" target="_blank" rel="noopener">
+          <span class="contact-link__label">LinkedIn</span><span
+            class="contact-link__value">ve-ry-744879234</span>
+        </a>
+        <a class="contact-link" href="https://github.com/veeery" target="_blank" rel="noopener">
+          <span class="contact-link__label">GitHub</span><span class="contact-link__value">veeery</span>
+        </a>
+      </div>
+      <p class="contact__location">Pontianak, Kalimantan Barat, Indonesia</p>
     </section>
   </main>
 
-  <!-- Floating contact button: stays reachable regardless of scroll position
-       or top-nav auto-hide state -->
-  <a class="fab-contact" href="mailto:veeery23@gmail.com" aria-label="Email Very">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-      stroke-linejoin="round" aria-hidden="true">
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="m3 7 9 6 9-6" />
-    </svg>
-  </a>
+  <footer class="site-footer">© <span data-current-year></span> Very — built as a portfolio, not a template.
+  </footer>
 
-  <!-- Mobile bottom nav: always visible below the tablet breakpoint -->
-  <nav class="bottom-nav" id="bottom-nav" aria-label="Mobile navigation">
-    <a href="#projects" class="bottom-nav__item" data-nav-link="projects">
-      <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-      </svg>
-      <span>Projects</span>
-    </a>
-    <a href="#experience" class="bottom-nav__item" data-nav-link="experience">
-      <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="7" width="18" height="13" rx="2" />
-        <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
-      </svg>
-      <span>Experience</span>
-    </a>
-    <a href="#contact" class="bottom-nav__item" data-nav-link="contact">
-      <svg class="bottom-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="5" width="18" height="14" rx="2" />
-        <path d="m3 7 9 6 9-6" />
-      </svg>
-      <span>Contact</span>
-    </a>
-    <button class="bottom-nav__item" data-theme-toggle aria-label="Toggle dark mode">
-      <span class="bottom-nav__icon theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">☀</span>
-      <span class="bottom-nav__icon theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">☾</span>
-      <span>Theme</span>
-    </button>
+  <!-- Mobile bottom tab bar: text + dot indicator, no icons -->
+  <nav class="tab-bar" aria-label="Mobile navigation">
+    <a href="#home" class="tab-bar__item" data-nav-link="home"><span class="tab-bar__dot"></span>Home</a>
+    <a href="#projects" class="tab-bar__item" data-nav-link="projects"><span class="tab-bar__dot"></span>Projects</a>
+    <a href="#experience" class="tab-bar__item" data-nav-link="experience"><span
+        class="tab-bar__dot"></span>Experience</a>
+    <a href="#about" class="tab-bar__item" data-nav-link="about"><span class="tab-bar__dot"></span>About</a>
+    <a href="#contact" class="tab-bar__item" data-nav-link="contact"><span class="tab-bar__dot"></span>Contact</a>
   </nav>
 
   <script src="./assets/js/main.js"></script>
