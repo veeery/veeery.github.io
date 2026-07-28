@@ -79,8 +79,8 @@
       <h1 class="hero__name" data-reveal>Very</h1>
       <div class="hero__tagline-row" data-reveal>
         <span class="hero__rule" aria-hidden="true"></span>
-        <p class="hero__tagline">Building the mobile layer of an OJK-regulated trading platform used by 100K+
-          people, one modular Flutter package at a time.</p>
+        <p class="hero__tagline">Flutter engineer building the mobile layer of Indonesia&rsquo;s regulated fintech
+          platforms &mdash; trading, wealth management, and the packages that hold them together.</p>
       </div>
       <div class="hero__ctas" data-reveal>
         <!-- CV file not in the repo yet — drop the final PDF at assets/very-resume.pdf -->
@@ -99,9 +99,10 @@
         <h2 class="section-title">Shipped, not shelved</h2>
       </div>
 
-      <!-- M-Stock is the parent app; MAIA/Bonds/OOA Margin/Forgot-Password/Sage Club
-           are packages shipped inside it, not standalone apps — the 100K+ download
-           count belongs to the platform, not to any one module. -->
+      <!-- M-Stock is the parent app; MAIA/Bonds/OOA Margin/Forgot-Password are
+           packages shipped inside it, not standalone apps — the 100K+ download
+           count belongs to the platform, not to any one module. Sage Club is a
+           separate Mirae Asset app (see project row 04), not one of these modules. -->
       <article class="project-row" data-reveal>
         <span class="project-row__ghost" aria-hidden="true">01</span>
         <div class="project-row__stat">
@@ -109,7 +110,7 @@
           <div class="metric-label">app downloads</div>
           <div class="chips-col">
             <span class="chip">OJK-regulated</span>
-            <span class="chip">5 modules shipped</span>
+            <span class="chip">4 modules shipped</span>
           </div>
         </div>
         <div class="project-row__text">
@@ -117,7 +118,7 @@
             <h3 class="project-row__name">M-Stock</h3>
             <span class="project-row__fullname">Mirae Asset&rsquo;s flagship trading app</span>
           </div>
-          <p class="line-body">I didn&rsquo;t build m-stock itself &mdash; I shipped 5 of its modules as standalone
+          <p class="line-body">I didn&rsquo;t build m-stock itself &mdash; I shipped 4 of its modules as standalone
             Flutter packages, each one plugged into the main app.</p>
 
           <p class="line-label">MAIA</p>
@@ -134,9 +135,6 @@
 
           <p class="line-label">Forgot/Change Password</p>
           <p class="line-body">OTP-based auth recovery flow.</p>
-
-          <p class="line-label">Sage Club</p>
-          <p class="line-body">Wealth management features within m-stock.</p>
           <!-- Uncomment once the unlisted YouTube demo for MAIA is recorded:
           <a class="text-link project-row__link" href="PASTE_UNLISTED_YOUTUBE_LINK" target="_blank" rel="noopener">Watch MAIA demo ↗</a> -->
         </div>
@@ -191,6 +189,32 @@
           <p class="project-row__link-caption">Published by BPOM</p>
         </div>
       </article>
+
+      <!-- Sage Club is a separate Mirae Asset app, not an m-stock module —
+           narrative voice here since it's one app, not a package breakdown. -->
+      <article class="project-row" data-reveal>
+        <span class="project-row__ghost" aria-hidden="true">04</span>
+        <div class="project-row__stat">
+          <div class="metric-big">3</div>
+          <div class="metric-label">modules built from scratch</div>
+          <div class="chips-col">
+            <span class="chip">Wealth management app</span>
+            <span class="chip">Zero-downtime migration</span>
+          </div>
+        </div>
+        <div class="project-row__text">
+          <div class="project-row__name-line">
+            <h3 class="project-row__name">Sage Club</h3>
+            <span class="project-row__fullname">Wealth management app</span>
+          </div>
+          <p class="line-body">A separate wealth-management app at Mirae Asset. Built the News and Portfolio
+            sections from the ground up, added a tax report download feature, then moved the whole app onto a new
+            backend system without users noticing a thing.</p>
+          <p class="line-body">Also tightened up login security and kept the app running smoothly through a
+            platform upgrade. The kind of work that doesn&rsquo;t show up in a portfolio screenshot, but keeps an
+            app from breaking.</p>
+        </div>
+      </article>
     </section>
 
     <!-- Experience -->
@@ -207,11 +231,13 @@
           <h3 class="exp-row__company">Mirae Asset Sekuritas Indonesia</h3>
           <p class="exp-row__role">Mobile Engineer</p>
           <ul class="exp-row__bullets">
-            <li>5 modular Flutter packages shipped into m-stock, the firm&rsquo;s trading app with 100K+ downloads.
+            <li>4 modular Flutter packages shipped into m-stock, the firm&rsquo;s trading app with 100K+ downloads.
             </li>
             <li>Built MAIA&rsquo;s 5-step strategy configurator, backtesting included.</li>
             <li>Digitized margin account onboarding &mdash; replaced a legacy web form with a native, OJK-compliant
               flow.</li>
+            <li>Also contributed to Sage Club, a separate wealth management app. Built the News and Portfolio
+              sections from scratch and led a backend migration with zero feature downtime.</li>
           </ul>
         </div>
       </article>
